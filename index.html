@@ -1913,5 +1913,7 @@ function openBox(c) {
   document.getElementById('boxDesc').textContent=c.dataset.desc;
   document.getElementById('box').classList.add('show');
 }
-apply();
+// A link ending in #bandanas, #apparel or #promo opens on that tab (used by email buttons)
+const startTab=[...document.querySelectorAll('.tab')].find(t=>t.dataset.group.toLowerCase()===decodeURIComponent(location.hash.slice(1)).toLowerCase());
+if(startTab) startTab.click(); else apply();
 </script></body></html>
